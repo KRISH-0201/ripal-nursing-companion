@@ -91,8 +91,10 @@ body{
   font-family:var(--font-body);
   -webkit-font-smoothing:antialiased;
   transition:background .4s ease, color .4s ease;
-  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  padding-bottom:calc(120px + env(safe-area-inset-bottom));
   overflow-x:hidden;
+  min-height:100%;
+  -webkit-overflow-scrolling:touch;
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
@@ -482,7 +484,7 @@ a{color:inherit;}
    BOTTOM NAV + FOOTER STRIP
    ============================================================ */
 .footer-strip{
-  text-align:center; padding:22px 20px 10px; font-size:12px; color:var(--text-faint);
+  text-align:center; padding:22px 20px 24px; font-size:12px; color:var(--text-faint);
 }
 .footer-strip b{color:var(--rose); font-weight:700;}
 
