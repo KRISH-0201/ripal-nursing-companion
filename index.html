@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C9885">
+<title>Ripal's Nursing Companion 🩺</title>
+<meta name="description" content="A personal study companion, made with love for Ripal's BSc Nursing journey.">
+
+<!--
+============================================================================
+  RIPAL'S NURSING COMPANION — a personal gift website
+============================================================================
+  HOW TO CUSTOMIZE THIS FILE
+  Everything you'll want to change lives inside clearly marked blocks.
+  Search (Ctrl+F) for these tags to jump straight to them:
+
+    [EDIT: SISTER NAME]     -> the name shown throughout the site
+    [EDIT: QUOTES]          -> home screen + motivation quotes
+    [EDIT: SUBJECTS]        -> the subject cards & their topic checklists
+    [EDIT: NOTES]           -> study notes shown under each subject
+    [EDIT: FLASHCARDS]      -> flashcard questions & answers
+    [EDIT: DRUG QUESTIONS]  -> drug calculation practice questions
+
+  All of these live together near the top of the <script> at the bottom
+  of this file, so you only need to edit ONE file, in ONE place, to make
+  this fully yours.
+============================================================================
+-->
+
+<!-- One Google Fonts request: a warm display serif (Fraunces) for
+     personality + a clean humanist sans (Plus Jakarta Sans) for body text.
+     The site still works perfectly offline — it just falls back to the
+     system font if this can't load. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#FBF8F2;
+  --bg-elevated:#FFFFFF;
+  --bg-sunken:#F3EEE3;
+  --text:#2A362F;
+  --text-soft:#657168;
+  --text-faint:#95A099;
+  --sage:#6E8F79;
+  --sage-dark:#54705F;
+  --sage-tint:#E4EDE6;
+  --rose:#E1836B;
+  --rose-tint:#FBE6DE;
+  --gold:#C99A45;
+  --gold-tint:#F6EAD2;
+  --border:#E9E2D2;
+  --shadow: 45,54,47;
+  --radius-lg:26px;
+  --radius-md:18px;
+  --radius-sm:12px;
+  --font-display:'Fraunces', Georgia, 'Iowan Old Style', serif;
+  --font-body:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --bg:#141E19;
+  --bg-elevated:#1C2A23;
+  --bg-sunken:#0F1713;
+  --text:#EFEAE0;
+  --text-soft:#AAB8AF;
+  --text-faint:#71807A;
+  --sage:#8FB39C;
+  --sage-dark:#6E9481;
+  --sage-tint:#213229;
+  --rose:#E9A184;
+  --rose-tint:#2E241F;
+  --gold:#E0BC72;
+  --gold-tint:#2C2618;
+  --border:#2A3B32;
+  --shadow: 0,0,0;
+  color-scheme: dark;
+}
+
+*,*::before,*::after{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s ease, color .4s ease;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+h1,h2,h3,h4{font-family:var(--font-display); margin:0; font-weight:600; letter-spacing:-0.01em;}
+p{margin:0;}
+button{font-family:inherit;}
+a{color:inherit;}
+::selection{background:var(--rose-tint); color:var(--rose);}
+
+.wrap{max-width:640px; margin:0 auto; padding:0 18px;}
+
+/* ============================================================
+   TOP HEADER
+   ============================================================ */
+.top-header{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg, var(--bg) 78%, transparent);
+  padding-top:calc(env(safe-area-inset-top) + 14px);
+  padding-bottom:8px;
+}
+.top-header-row{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand-mark{
+  width:38px; height:38px; border-radius:12px;
+  background:var(--sage); display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:18px; flex:none;
+  box-shadow:0 4px 14px rgba(var(--shadow),0.18);
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.15;}
+.brand-text b{font-family:var(--font-display); font-size:15px; font-weight:600;}
+.brand-text span{font-size:11px; color:var(--text-faint); letter-spacing:.04em; text-transform:uppercase;}
+
+.theme-toggle{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--border);
+  background:var(--bg-elevated); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; flex:none; transition:transform .25s ease, background .3s ease;
+}
+.theme-toggle:active{transform:scale(0.9);}
+.theme-toggle svg{width:19px; height:19px; stroke:var(--text-soft);}
+
+/* ============================================================
+   PULSE / SIGNATURE MOTIF
+   ============================================================ */
+.pulse-divider{width:100%; height:34px; margin:6px 0 18px;}
+.pulse-divider svg{width:100%; height:100%; display:block;}
+.pulse-line{
+  fill:none; stroke:var(--rose); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:340; stroke-dashoffset:340;
+  animation:draw-pulse 2.4s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes draw-pulse{ to{stroke-dashoffset:0;} }
+
+.pulse-dot{
+  width:8px; height:8px; border-radius:50%; background:var(--rose); display:inline-block;
+  animation:pulse-beat 1.6s ease-in-out infinite;
+}
+@keyframes pulse-beat{
+  0%,100%{ transform:scale(1); opacity:1; }
+  50%{ transform:scale(1.5); opacity:.55; }
+}
+
+/* ============================================================
+   VIEWS / TABS
+   ============================================================ */
+.view{display:none; animation:view-in .38s cubic-bezier(.2,.7,.3,1);}
+.view.active{display:block;}
+@keyframes view-in{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+.section-eyebrow{
+  font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--sage-dark); margin-bottom:6px; display:flex; align-items:center; gap:7px;
+}
+.section-title{font-size:24px; margin-bottom:4px;}
+.section-sub{color:var(--text-soft); font-size:14.5px; margin-bottom:18px; line-height:1.5;}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.hero-card{
+  background:linear-gradient(155deg, var(--sage) 0%, var(--sage-dark) 100%);
+  border-radius:var(--radius-lg);
+  padding:26px 22px 24px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 14px 30px -10px rgba(var(--shadow),0.35);
+  margin-top:4px;
+}
+.hero-card::after{
+  content:"";
+  position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
+.hero-eyebrow{font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.85; font-weight:600;}
+.hero-title{font-family:var(--font-display); font-size:30px; line-height:1.15; margin:8px 0 10px; font-weight:600;}
+.hero-title em{font-style:italic; opacity:.95;}
+.hero-note{font-size:14.5px; line-height:1.55; opacity:.92; max-width:36ch;}
+.hero-date{margin-top:16px; font-size:12px; opacity:.75; display:flex; align-items:center; gap:6px;}
+
+.quote-card{
+  margin-top:16px; background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:var(--radius-md); padding:18px 20px; position:relative; cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.quote-card:active{transform:scale(.985);}
+.quote-mark{font-family:var(--font-display); font-size:34px; color:var(--rose); line-height:0; position:absolute; top:16px; left:14px; opacity:.5;}
+.quote-text{font-family:var(--font-display); font-style:italic; font-size:16.5px; line-height:1.5; padding-left:20px; color:var(--text);}
+.quote-foot{display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-left:20px;}
+.quote-tag{font-size:11.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em;}
+.quote-next{font-size:11.5px; color:var(--sage-dark); font-weight:700;}
+
+.quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px;}
+.quick-btn{
+  background:var(--bg-elevated); border:1px solid var(--border); border-radius:16px;
+  padding:14px 6px 10px; text-align:center; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:7px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.quick-btn:active{transform:scale(.93);}
+.quick-icon{width:36px; height:36px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:17px;}
+.quick-label{font-size:11px; font-weight:600; color:var(--text-soft);}
+
+.focus-card{
+  margin-top:20px; border-radius:var(--radius-md); padding:18px 20px;
+  background:var(--rose-tint); border:1px solid var(--border); display:flex; align-items:center; gap:14px;
+}
+.focus-icon{width:46px; height:46px; border-radius:14px; background:var(--bg-elevated); display:flex; align-items:center; justify-content:center; font-size:21px; flex:none;}
+.focus-body{flex:1; min-width:0;}
+.focus-label{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--rose); font-weight:700;}
+.focus-title{font-family:var(--font-display); font-size:17px; margin-top:2px;}
+.focus-go{
+  flex:none; border:none; background:var(--text); color:var(--bg); font-size:12px; font-weight:700;
+  padding:9px 14px; border-radius:100px; cursor:pointer;
+}
+
+.overview-card{
+  margin-top:18px; border-radius:var(--radius-md); border:1px solid var(--border); background:var(--bg-elevated);
+  padding:18px 20px;
+}
+.overview-top{display:flex; align-items:center; justify-content:space-between;}
+.overview-top h3{font-size:15px;}
+.overview-pct{font-family:var(--font-display); font-size:22px; color:var(--sage-dark); font-weight:700;}
+.bar-track{height:9px; border-radius:6px; background:var(--bg-sunken); margin-top:12px; overflow:hidden;}
+.bar-fill{height:100%; border-radius:6px; background:linear-gradient(90deg, var(--sage), var(--rose)); width:0%; transition:width 1s cubic-bezier(.2,.8,.2,1);}
+.overview-hint{margin-top:10px; font-size:12.5px; color:var(--text-soft);}
+
+.mini-motivate{
+  margin-top:18px; display:flex; align-items:flex-start; gap:10px; padding:16px 18px;
+  border-radius:var(--radius-md); background:var(--gold-tint); border:1px solid var(--border);
+}
+.mini-motivate .m-icon{font-size:18px; flex:none;}
+.mini-motivate p{font-size:13.5px; line-height:1.55; color:var(--text-soft);}
+
+/* ============================================================
+   SUBJECTS
+   ============================================================ */
+.subject-grid{display:grid; grid-template-columns:1fr; gap:12px;}
+.subject-card{
+  background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:16px 16px; display:flex; align-items:center; gap:14px; cursor:pointer;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.subject-card:active{transform:scale(.98);}
+.subject-icon{
+  width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  font-size:21px; flex:none;
+}
+.subject-info{flex:1; min-width:0;}
+.subject-info h4{font-size:15.5px; font-weight:700; font-family:var(--font-body);}
+.subject-meta{font-size:12px; color:var(--text-faint); margin-top:2px;}
+.subject-progress{margin-top:8px;}
+.subject-bar-track{height:6px; border-radius:4px; background:var(--bg-sunken); overflow:hidden;}
+.subject-bar-fill{height:100%; border-radius:4px; transition:width .8s ease;}
+.subject-chevron{color:var(--text-faint); flex:none;}
+
+/* ============================================================
+   SUBJECT DETAIL / NOTES (shared drawer)
+   ============================================================ */
+.sheet-overlay{
+  position:fixed; inset:0; background:rgba(20,25,22,0.45); backdrop-filter:blur(2px);
+  z-index:80; opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+.sheet-overlay.open{opacity:1; pointer-events:auto;}
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:90; max-height:86vh; overflow-y:auto;
+  background:var(--bg-elevated); border-radius:26px 26px 0 0; padding:10px 20px calc(28px + env(safe-area-inset-bottom));
+  transform:translateY(100%); transition:transform .38s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 -20px 40px rgba(var(--shadow),0.25);
+}
+.sheet.open{transform:translateY(0);}
+.sheet-handle{width:38px; height:4px; background:var(--border); border-radius:4px; margin:6px auto 14px;}
+.sheet-close{
+  position:absolute; top:16px; right:16px; width:32px; height:32px; border-radius:50%;
+  background:var(--bg-sunken); border:none; display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.sheet-title{display:flex; align-items:center; gap:12px; margin-bottom:6px; padding-right:36px;}
+.sheet-title-icon{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:19px; flex:none;}
+.sheet-title h3{font-size:19px;}
+.sheet-sub{font-size:12.5px; color:var(--text-soft); margin-bottom:16px;}
+
+.topic-row{
+  display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--border);
+}
+.topic-row:last-child{border-bottom:none;}
+.topic-check{
+  width:22px; height:22px; border-radius:7px; border:1.6px solid var(--border); flex:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; transition:background .2s ease, border-color .2s ease;
+}
+.topic-check.done{background:var(--sage); border-color:var(--sage);}
+.topic-check svg{width:13px; height:13px; stroke:#fff; opacity:0; transition:opacity .15s ease;}
+.topic-check.done svg{opacity:1;}
+.topic-row label{font-size:14px; flex:1; cursor:pointer;}
+.topic-row.done label{color:var(--text-faint); text-decoration:line-through;}
+
+.note-mini{
+  background:var(--bg-sunken); border-radius:14px; padding:13px 15px; margin-top:10px;
+}
+.note-mini h5{font-size:13.5px; margin-bottom:4px;}
+.note-mini p{font-size:12.5px; color:var(--text-soft); line-height:1.55;}
+
+/* ============================================================
+   NOTES TAB
+   ============================================================ */
+.search-box{
+  display:flex; align-items:center; gap:10px; background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:100px; padding:11px 16px; margin-bottom:16px;
+}
+.search-box svg{width:17px; height:17px; stroke:var(--text-faint); flex:none;}
+.search-box input{
+  border:none; outline:none; background:transparent; font-size:14px; width:100%; color:var(--text); font-family:inherit;
+}
+.filter-row{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; scrollbar-width:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.filter-chip{
+  flex:none; padding:8px 14px; border-radius:100px; border:1px solid var(--border); background:var(--bg-elevated);
+  font-size:12.5px; font-weight:600; color:var(--text-soft); cursor:pointer; white-space:nowrap; transition:all .2s ease;
+}
+.filter-chip.active{background:var(--sage); border-color:var(--sage); color:#fff;}
+
+.note-card{
+  background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:16px 17px; margin-bottom:12px;
+}
+.note-card-top{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+.note-subject-dot{width:8px; height:8px; border-radius:50%; flex:none;}
+.note-card-top span{font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.05em; font-weight:700;}
+.note-card h5{font-size:15px; margin-bottom:5px;}
+.note-card p{font-size:13px; color:var(--text-soft); line-height:1.6;}
+.empty-state{text-align:center; padding:50px 20px; color:var(--text-faint);}
+.empty-state .e-icon{font-size:34px; margin-bottom:10px;}
+.empty-state p{font-size:13.5px;}
+
+/* ============================================================
+   FLASHCARDS
+   ============================================================ */
+.flash-progress{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.flash-progress span{font-size:12.5px; color:var(--text-soft); font-weight:600;}
+.flash-tag{
+  display:inline-block; font-size:11px; padding:4px 10px; border-radius:100px; background:var(--sage-tint);
+  color:var(--sage-dark); font-weight:700; letter-spacing:.03em;
+}
+.flash-stage{perspective:1400px; height:280px; margin-bottom:20px;}
+.flash-card{
+  width:100%; height:100%; position:relative; cursor:pointer; transition:transform .55s cubic-bezier(.3,.8,.3,1);
+  transform-style:preserve-3d;
+}
+.flash-card.flipped{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius-lg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:30px 26px; box-shadow:0 16px 30px -10px rgba(var(--shadow),0.28);
+}
+.flash-front{background:var(--bg-elevated); border:1px solid var(--border);}
+.flash-back{background:linear-gradient(155deg, var(--rose) 0%, #c96b52 100%); color:#fff; transform:rotateY(180deg);}
+.flash-eyebrow{font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint); margin-bottom:14px; font-weight:700;}
+.flash-back .flash-eyebrow{color:rgba(255,255,255,.75);}
+.flash-q{font-family:var(--font-display); font-size:19px; line-height:1.4; font-weight:600;}
+.flash-a{font-family:var(--font-display); font-size:17px; line-height:1.5; font-weight:500;}
+.flash-hint{position:absolute; bottom:16px; font-size:11px; color:var(--text-faint);}
+.flash-back .flash-hint{color:rgba(255,255,255,.7);}
+
+.flash-controls{display:flex; align-items:center; justify-content:center; gap:12px;}
+.fc-btn{
+  width:48px; height:48px; border-radius:50%; border:1px solid var(--border); background:var(--bg-elevated);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease;
+}
+.fc-btn:active{transform:scale(.9);}
+.fc-btn svg{width:18px; height:18px; stroke:var(--text);}
+.fc-shuffle{
+  border:none; background:var(--sage); color:#fff; border-radius:100px; padding:0 20px; height:48px;
+  font-size:13px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer;
+}
+
+/* ============================================================
+   DRUG CALCULATION
+   ============================================================ */
+.disclaimer{
+  background:var(--gold-tint); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:13px 16px; display:flex; gap:10px; margin-bottom:18px; align-items:flex-start;
+}
+.disclaimer span.d-icon{font-size:16px; flex:none;}
+.disclaimer p{font-size:12px; line-height:1.55; color:var(--text-soft);}
+.disclaimer b{color:var(--text);}
+
+.calc-card{
+  background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:18px 19px; margin-bottom:14px;
+}
+.calc-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+.calc-tag{font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:4px 10px; border-radius:100px;}
+.calc-num{font-size:11.5px; color:var(--text-faint); font-weight:700;}
+.calc-q{font-size:14.5px; line-height:1.55; margin-bottom:14px;}
+.calc-input-row{display:flex; gap:8px; margin-bottom:12px;}
+.calc-input-row input{
+  flex:1; border:1px solid var(--border); border-radius:12px; padding:11px 13px; font-size:14px;
+  background:var(--bg-sunken); color:var(--text); font-family:inherit; outline:none;
+}
+.calc-input-row input:focus{border-color:var(--sage);}
+.calc-check{
+  border:none; background:var(--text); color:var(--bg); border-radius:12px; padding:0 18px; font-size:13px;
+  font-weight:700; cursor:pointer;
+}
+.calc-feedback{font-size:12.5px; font-weight:700; margin-bottom:4px; display:none;}
+.calc-feedback.show{display:block;}
+.calc-feedback.correct{color:var(--sage-dark);}
+.calc-feedback.wrong{color:var(--rose);}
+.calc-explain-btn{
+  background:none; border:none; color:var(--sage-dark); font-size:12.5px; font-weight:700; cursor:pointer; padding:0;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.calc-explain{
+  margin-top:10px; background:var(--bg-sunken); border-radius:12px; padding:13px 14px; font-size:12.5px;
+  line-height:1.6; color:var(--text-soft); display:none;
+}
+.calc-explain.show{display:block;}
+
+/* ============================================================
+   TRACKER / TIMER
+   ============================================================ */
+.track-summary{
+  display:flex; gap:12px; margin-bottom:20px;
+}
+.track-ring-wrap{flex:none; position:relative; width:88px; height:88px;}
+.track-ring-wrap svg{transform:rotate(-90deg);}
+.track-ring-bg{fill:none; stroke:var(--bg-sunken); stroke-width:9;}
+.track-ring-fill{fill:none; stroke:var(--sage); stroke-width:9; stroke-linecap:round; transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1);}
+.track-ring-label{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column;}
+.track-ring-label b{font-family:var(--font-display); font-size:18px;}
+.track-ring-label span{font-size:9px; color:var(--text-faint); text-transform:uppercase;}
+.track-summary-text{flex:1; display:flex; flex-direction:column; justify-content:center;}
+.track-summary-text h4{font-size:14.5px; margin-bottom:4px;}
+.track-summary-text p{font-size:12.5px; color:var(--text-soft); line-height:1.5;}
+
+.tracker-row{
+  background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:14px 16px; margin-bottom:10px; cursor:pointer;
+}
+.tracker-row-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+.tracker-row-top h5{font-size:14px; display:flex; align-items:center; gap:8px;}
+.tracker-pct{font-size:12.5px; font-weight:700; color:var(--sage-dark);}
+
+.timer-card{
+  background:linear-gradient(155deg, var(--sage) 0%, var(--sage-dark) 100%); border-radius:var(--radius-lg);
+  padding:30px 24px; color:#fff; text-align:center; margin-top:6px; margin-bottom:20px;
+  box-shadow:0 14px 30px -10px rgba(var(--shadow),0.35);
+}
+.timer-mode{font-size:11.5px; text-transform:uppercase; letter-spacing:.09em; opacity:.85; font-weight:700; margin-bottom:14px;}
+.timer-display{font-family:var(--font-display); font-size:56px; font-weight:600; letter-spacing:-.01em; line-height:1;}
+.timer-sessions{font-size:12px; opacity:.8; margin-top:10px;}
+.timer-controls{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:22px;}
+.t-btn{
+  width:52px; height:52px; border-radius:50%; border:1.5px solid rgba(255,255,255,.4); background:rgba(255,255,255,.12);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; color:#fff; transition:transform .2s ease;
+}
+.t-btn.primary{width:64px; height:64px; background:#fff; border-color:#fff;}
+.t-btn.primary svg{stroke:var(--sage-dark); fill:var(--sage-dark);}
+.t-btn:active{transform:scale(.92);}
+.t-btn svg{width:20px; height:20px; stroke:#fff;}
+.timer-preset-row{display:flex; gap:8px; justify-content:center; margin-top:16px;}
+.t-preset{
+  border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; border-radius:100px;
+  padding:6px 13px; font-size:11.5px; font-weight:600; cursor:pointer;
+}
+.t-preset.active{background:#fff; color:var(--sage-dark);}
+
+/* ============================================================
+   BOTTOM NAV + FOOTER STRIP
+   ============================================================ */
+.footer-strip{
+  text-align:center; padding:22px 20px 10px; font-size:12px; color:var(--text-faint);
+}
+.footer-strip b{color:var(--rose); font-weight:700;}
+
+.bottom-nav{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:rgba(var(--shadow),0); backdrop-filter:none;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+.bottom-nav-inner{
+  max-width:640px; margin:0 auto; background:var(--bg-elevated); border:1px solid var(--border);
+  border-radius:22px; display:flex; justify-content:space-around; padding:6px 4px;
+  box-shadow:0 10px 28px rgba(var(--shadow),0.16);
+}
+.nav-btn{
+  flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:9px 2px 7px; cursor:pointer; color:var(--text-faint); border-radius:14px; transition:color .2s ease, background .2s ease;
+}
+.nav-btn svg{width:20px; height:20px; stroke:currentColor; fill:none;}
+.nav-btn span{font-size:9.5px; font-weight:700; letter-spacing:.01em;}
+.nav-btn.active{color:var(--sage-dark); background:var(--sage-tint);}
+
+/* ============================================================
+   MISC / RESPONSIVE
+   ============================================================ */
+@media (min-width:480px){
+  .quick-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media (min-width:700px){
+  .wrap{max-width:720px;}
+  .subject-grid{grid-template-columns:1fr 1fr;}
+  .hero-title{font-size:36px;}
+  .timer-display{font-size:64px;}
+}
+@media (min-width:980px){
+  .wrap{max-width:860px;}
+  .subject-grid{grid-template-columns:1fr 1fr 1fr;}
+}
+
+button:focus-visible, .nav-btn:focus-visible, .quick-btn:focus-visible, .topic-check:focus-visible, input:focus-visible{
+  outline:2.5px solid var(--rose); outline-offset:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP HEADER
+     ============================================================ -->
+<header class="top-header">
+  <div class="wrap top-header-row">
+    <div class="brand">
+      <div class="brand-mark">🩺</div>
+      <div class="brand-text">
+        <b id="brandName">Ripal's Companion</b>
+        <span>BSc Nursing · Study Space</span>
+      </div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================================================
+       HOME VIEW
+       ============================================================ -->
+  <section class="view active" id="view-home" data-view="home">
+    <div class="hero-card">
+      <div class="hero-eyebrow">Welcome back</div>
+      <!-- [EDIT: SISTER NAME] appears automatically wherever id="heroName" / "greetName" is used -->
+      <h1 class="hero-title">Welcome, <em id="heroName">Ripal</em> ❤️</h1>
+      <p class="hero-note">Made specially for you, because your dreams are worth supporting. One topic at a time, you're becoming the nurse someone will be grateful for.</p>
+      <div class="hero-date" id="todayDate"><span class="pulse-dot"></span> <span id="dateText"></span></div>
+    </div>
+
+    <!-- [EDIT: QUOTES] — see QUOTES array in the script for editing these -->
+    <div class="quote-card" id="quoteCard" role="button" aria-label="Tap for another quote">
+      <span class="quote-mark">"</span>
+      <p class="quote-text" id="quoteText">Loading a little encouragement…</p>
+      <div class="quote-foot">
+        <span class="quote-tag" id="quoteTag">Motivation</span>
+        <span class="quote-next">Tap for another →</span>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="quick-btn" data-goto="subjects">
+        <span class="quick-icon" style="background:var(--sage-tint); color:var(--sage-dark);">📚</span>
+        <span class="quick-label">Subjects</span>
+      </button>
+      <button class="quick-btn" data-goto="cards">
+        <span class="quick-icon" style="background:var(--rose-tint); color:var(--rose);">🔁</span>
+        <span class="quick-label">Flashcards</span>
+      </button>
+      <button class="quick-btn" data-goto="calc">
+        <span class="quick-icon" style="background:var(--gold-tint); color:var(--gold);">💉</span>
+        <span class="quick-label">Drug Calc</span>
+      </button>
+      <button class="quick-btn" data-goto="progress">
+        <span class="quick-icon" style="background:var(--sage-tint); color:var(--sage-dark);">📈</span>
+        <span class="quick-label">Progress</span>
+      </button>
+    </div>
+
+    <div class="focus-card">
+      <div class="focus-icon" id="focusIcon">🫀</div>
+      <div class="focus-body">
+        <div class="focus-label">Today's study focus</div>
+        <div class="focus-title" id="focusTitle">Anatomy &amp; Physiology</div>
+      </div>
+      <button class="focus-go" id="focusGoBtn">Study</button>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-top">
+        <h3>Overall revision</h3>
+        <span class="overview-pct" id="overviewPct">0%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="overviewBar"></div></div>
+      <p class="overview-hint" id="overviewHint">Check off topics in Progress as you revise them.</p>
+    </div>
+
+    <div class="mini-motivate">
+      <span class="m-icon">🌿</span>
+      <p id="miniMotivateText">Every shift you'll ever work begins with a page like this one — keep going.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SUBJECTS VIEW
+       ============================================================ -->
+  <section class="view" id="view-subjects" data-view="subjects">
+    <div class="section-eyebrow"><span class="pulse-dot"></span> Curriculum</div>
+    <h2 class="section-title">Your subjects</h2>
+    <p class="section-sub">Tap a subject to see its topics, checklist and notes.</p>
+    <div class="subject-grid" id="subjectGrid"></div>
+  </section>
+
+  <!-- ============================================================
+       NOTES VIEW
+       ============================================================ -->
+  <section class="view" id="view-notes" data-view="notes">
+    <div class="section-eyebrow">Reference</div>
+    <h2 class="section-title">Study notes</h2>
+    <p class="section-sub">Quick summaries you can revise on the go. Replace these with your own anytime.</p>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="noteSearch" placeholder="Search notes…">
+    </div>
+    <div class="filter-row" id="noteFilterRow"></div>
+    <div id="noteList"></div>
+  </section>
+
+  <!-- ============================================================
+       FLASHCARDS VIEW
+       ============================================================ -->
+  <section class="view" id="view-cards" data-view="cards">
+    <div class="section-eyebrow">Active recall</div>
+    <h2 class="section-title">Flashcards</h2>
+    <p class="section-sub">Tap the card to flip it. Be honest with yourself — that's how it sticks.</p>
+
+    <div class="flash-progress">
+      <span id="flashCount">Card 1 of 10</span>
+      <span class="flash-tag" id="flashSubjectTag">General</span>
+    </div>
+
+    <div class="flash-stage">
+      <div class="flash-card" id="flashCard">
+        <div class="flash-face flash-front">
+          <div class="flash-eyebrow">Question</div>
+          <p class="flash-q" id="flashQ">Loading…</p>
+          <span class="flash-hint">Tap to reveal answer</span>
+        </div>
+        <div class="flash-face flash-back">
+          <div class="flash-eyebrow">Answer</div>
+          <p class="flash-a" id="flashA">…</p>
+          <span class="flash-hint">Tap to flip back</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flash-controls">
+      <button class="fc-btn" id="flashPrev" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="fc-shuffle" id="flashShuffle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        Shuffle
+      </button>
+      <button class="fc-btn" id="flashNext" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DRUG CALCULATION VIEW
+       ============================================================ -->
+  <section class="view" id="view-calc" data-view="calc">
+    <div class="section-eyebrow">Practice</div>
+    <h2 class="section-title">Drug calculation practice</h2>
+    <p class="section-sub">Sharpen dose math, unit conversion and IV flow rate skills.</p>
+
+    <div class="disclaimer">
+      <span class="d-icon">⚠️</span>
+      <p><b>Educational practice only — not medical advice.</b> These are sample self-study questions for exam practice. Always follow your institution's protocols and a qualified professional's judgment in real clinical settings.</p>
+    </div>
+
+    <div id="calcList"></div>
+  </section>
+
+  <!-- ============================================================
+       PROGRESS VIEW (Revision Tracker + Study Timer + Motivation)
+       ============================================================ -->
+  <section class="view" id="view-progress" data-view="progress">
+    <div class="section-eyebrow">Keep track</div>
+    <h2 class="section-title">Your progress</h2>
+    <p class="section-sub">Check off topics as you revise them — it's saved right on this device.</p>
+
+    <div class="track-summary">
+      <div class="track-ring-wrap">
+        <svg width="88" height="88" viewBox="0 0 88 88">
+          <circle class="track-ring-bg" cx="44" cy="44" r="38"/>
+          <circle class="track-ring-fill" id="trackRingFill" cx="44" cy="44" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+        </svg>
+        <div class="track-ring-label"><b id="trackRingPct">0%</b><span>done</span></div>
+      </div>
+      <div class="track-summary-text">
+        <h4 id="trackSummaryTitle">Let's begin!</h4>
+        <p id="trackSummarySub">Open a subject below and tick off topics as you go.</p>
+      </div>
+    </div>
+
+    <div id="trackerList"></div>
+
+    <div class="pulse-divider" aria-hidden="true">
+      <svg viewBox="0 0 400 34" preserveAspectRatio="none">
+        <path class="pulse-line" d="M0 17 L110 17 L128 3 L146 31 L164 17 L400 17"/>
+      </svg>
+    </div>
+
+    <h2 class="section-title" style="font-size:20px;">Study timer</h2>
+    <p class="section-sub">A simple Pomodoro to keep your revision sessions focused.</p>
+
+    <div class="timer-card">
+      <div class="timer-mode" id="timerMode">Focus session</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-sessions" id="timerSessions">0 sessions completed today</div>
+      <div class="timer-controls">
+        <button class="t-btn" id="timerReset" aria-label="Reset timer"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 1 3 6.7"/><path d="M3 4v6h6"/></svg></button>
+        <button class="t-btn primary" id="timerStart" aria-label="Start timer"><svg id="timerPlayIcon" viewBox="0 0 24 24" stroke-width="0"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <button class="t-btn" id="timerSkip" aria-label="Skip session"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></button>
+      </div>
+      <div class="timer-preset-row">
+        <button class="t-preset active" data-mins="25">25 min</button>
+        <button class="t-preset" data-mins="45">45 min</button>
+        <button class="t-preset" data-mins="50">50 min</button>
+      </div>
+    </div>
+
+    <div class="mini-motivate">
+      <span class="m-icon">💚</span>
+      <p id="progressMotivateText">Consistency beats intensity — a little every day builds the nurse you're becoming.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     SUBJECT DETAIL SHEET (shared, populated by JS)
+     ============================================================ -->
+<div class="sheet-overlay" id="sheetOverlay"></div>
+<div class="sheet" id="subjectSheet" role="dialog" aria-modal="true">
+  <div class="sheet-handle"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="sheet-title">
+    <div class="sheet-title-icon" id="sheetIcon">📘</div>
+    <h3 id="sheetTitle">Subject</h3>
+  </div>
+  <p class="sheet-sub" id="sheetSub">0 of 0 topics revised</p>
+  <div class="bar-track"><div class="bar-fill" id="sheetBar"></div></div>
+  <div id="sheetTopics" style="margin-top:16px;"></div>
+  <div id="sheetNotes"></div>
+</div>
+
+<!-- ============================================================
+     FOOTER + BOTTOM NAV
+     ============================================================ -->
+<p class="footer-strip">Made with <span style="color:var(--rose)">❤️</span> specially for <b id="footerName">Ripal</b>.</p>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-goto="home">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-goto="subjects">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg>
+      <span>Subjects</span>
+    </button>
+    <button class="nav-btn" data-goto="cards">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="13" height="16" rx="2.5" transform="rotate(-6 10 13)"/><rect x="7" y="3" width="13" height="16" rx="2.5"/></svg>
+      <span>Cards</span>
+    </button>
+    <button class="nav-btn" data-goto="calc">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v4M15 2v4"/><rect x="4" y="4" width="16" height="18" rx="2.5"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+      <span>Calc</span>
+    </button>
+    <button class="nav-btn" data-goto="progress">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+      <span>Progress</span>
+    </button>
+  </div>
+</nav>
+
+<script>
+/* ============================================================================
+   RIPAL'S NURSING COMPANION — APP LOGIC
+   No backend. No login. Everything lives in this file + the browser's
+   localStorage on Ripal's own phone.
+============================================================================ */
+(function(){
+  "use strict";
+
+  /* ==========================================================
+     [EDIT: SISTER NAME]
+     Change this one line and her name updates everywhere on the site.
+     ========================================================== */
+  const SISTER_NAME = "Ripal";
+
+  /* ==========================================================
+     [EDIT: QUOTES]
+     Home screen + progress-tab encouragement. Add, remove or rewrite
+     any line below — each is {text, tag}.
+     ========================================================== */
+  const QUOTES = [
+    { text: "Nursing is the art of caring, backed by the discipline of science — you're building both, one page at a time.", tag: "For Ripal" },
+    { text: "You don't have to be perfect today. You just have to be a little better than yesterday.", tag: "Motivation" },
+    { text: "Every senior nurse you admire once sat exactly where you're sitting now, memorising the same terms.", tag: "Perspective" },
+    { text: "Caring for people starts with caring for your own focus. Rest counts as revision too.", tag: "Self-care" },
+    { text: "The hands that will comfort strangers one day are the same hands turning these pages tonight.", tag: "For Ripal" },
+    { text: "Small consistent effort compounds — 30 focused minutes today is worth more than a rushed all-nighter later.", tag: "Study tip" },
+    { text: "You were chosen for this path because you have the heart for it. The knowledge will come with time.", tag: "For Ripal" },
+    { text: "On the hard days, remember why you started — someone's recovery will one day depend on what you learn now.", tag: "Purpose" }
+  ];
+
+  const MINI_MOTIVATE = [
+    "Every shift you'll ever work begins with a page like this one — keep going.",
+    "You're not behind. You're exactly where you need to be to keep growing.",
+    "One topic ticked off today is one less thing to worry about tomorrow.",
+    "Believe it: the world needs more nurses who care as much as you do."
+  ];
+
+  /* ==========================================================
+     [EDIT: SUBJECTS]
+     Add, remove or rename subjects freely. Each subject needs:
+       id      -> short unique key (used to link notes/flashcards)
+       name    -> display name
+       icon    -> any emoji
+       color   -> { bg, fg } CSS colors for its icon chip
+       topics  -> list of topic names for the revision checklist
+     Adding a new subject automatically creates its card, its
+     checklist and its slot in the Notes filter — nothing else to wire up.
+     ========================================================== */
+  const SUBJECTS = [
+    { id:"anatomy", name:"Anatomy & Physiology", icon:"🫀", color:{bg:"var(--rose-tint)", fg:"var(--rose)"},
+      topics:["Cell structure & function","Skeletal system","Muscular system","Cardiovascular system","Respiratory system","Nervous system","Endocrine system","Digestive system"] },
+    { id:"fon", name:"Fundamentals of Nursing", icon:"🩹", color:{bg:"var(--sage-tint)", fg:"var(--sage-dark)"},
+      topics:["Nursing process (ADPIE)","Vital signs","Personal hygiene care","Infection control & asepsis","Positioning & body mechanics","Wound care basics","Documentation & charting"] },
+    { id:"pharma", name:"Pharmacology", icon:"💊", color:{bg:"var(--gold-tint)", fg:"var(--gold)"},
+      topics:["Pharmacokinetics basics","Routes of administration","Drug dosage calculation","Antibiotics overview","Analgesics & anaesthetics","Cardiovascular drugs","Drug interactions & adverse effects"] },
+    { id:"msn", name:"Medical-Surgical Nursing", icon:"🏥", color:{bg:"var(--rose-tint)", fg:"var(--rose)"},
+      topics:["Pre & post-operative care","Fluid & electrolyte imbalance","Diabetes mellitus care","Cardiac disorders nursing","Respiratory disorders nursing","Renal disorders nursing","Oncology nursing basics"] },
+    { id:"chn", name:"Community Health Nursing", icon:"🏡", color:{bg:"var(--sage-tint)", fg:"var(--sage-dark)"},
+      topics:["Primary health care concept","Epidemiology basics","Immunization schedule","Maternal & child health programs","Health education methods","National health programs"] },
+    { id:"mhn", name:"Mental Health Nursing", icon:"🧠", color:{bg:"var(--gold-tint)", fg:"var(--gold)"},
+      topics:["Therapeutic communication","Anxiety & mood disorders","Schizophrenia & psychosis care","Substance use disorders","Crisis intervention","Psychiatric nursing process"] },
+    { id:"child", name:"Child Health Nursing", icon:"🧸", color:{bg:"var(--rose-tint)", fg:"var(--rose)"},
+      topics:["Growth & development stages","Newborn care essentials","Immunization in children","Common paediatric illnesses","Nutrition in infancy","Paediatric drug dosage"] },
+    { id:"obg", name:"Obstetric & Gynaecological Nursing", icon:"🤰", color:{bg:"var(--sage-tint)", fg:"var(--sage-dark)"},
+      topics:["Antenatal care","Stages of labour","Postnatal care","Normal delivery assistance","High-risk pregnancy signs","Common gynaecological disorders"] },
+    { id:"micro", name:"Microbiology", icon:"🔬", color:{bg:"var(--gold-tint)", fg:"var(--gold)"},
+      topics:["Bacteria classification","Sterilization & disinfection","Common pathogenic organisms","Virology basics","Immunology fundamentals","Lab specimen collection"] }
+  ];
+
+  /* ==========================================================
+     [EDIT: NOTES]
+     Each note: { subject: <subject id>, title, body }
+     These are placeholders — swap the "body" text with your sister's
+     real notes whenever you're ready. Add as many as you like.
+     ========================================================== */
+  const NOTES_DATA = [
+    { subject:"anatomy", title:"The Cardiac Cycle — quick summary", body:"One full heartbeat = systole (contraction, ejecting blood) + diastole (relaxation, filling with blood). Remember: 'Lub' = AV valves closing (start of systole), 'Dub' = semilunar valves closing (start of diastole). Replace this with your own detailed notes." },
+    { subject:"anatomy", title:"Layers of the skin", body:"Epidermis (outermost, avascular) → Dermis (contains vessels, nerves, glands) → Hypodermis/subcutaneous (fat & connective tissue for insulation and cushioning). Placeholder note — edit freely." },
+    { subject:"fon", title:"Normal vital sign ranges (adult)", body:"Temp: 36.5–37.5°C · Pulse: 60–100 bpm · Respiration: 12–20/min · BP: ~120/80 mmHg · SpO2: 95–100%. This is a placeholder reference — replace with your lecturer's exact values." },
+    { subject:"fon", title:"Steps of the nursing process (ADPIE)", body:"Assessment → Diagnosis → Planning → Implementation → Evaluation. A cyclical, patient-centred framework used for every care plan. Add your own examples here." },
+    { subject:"pharma", title:"The 'Rights' of medication administration", body:"Right patient, right drug, right dose, right route, right time — many institutions now also teach right documentation and right to refuse. Expand this note with your textbook's full list." },
+    { subject:"pharma", title:"Common drug suffix patterns", body:"-olol = beta blockers (e.g. atenolol) · -pril = ACE inhibitors (e.g. enalapril) · -mycin/-cillin = antibiotics · -azole = antifungals. Placeholder mnemonic list — customize as you learn more classes." },
+    { subject:"msn", title:"Pre-operative checklist basics", body:"Consent signed, NPO status confirmed, vitals & baseline labs recorded, jewellery/dentures removed, site marked, patient education given. Replace with your ward's actual checklist." },
+    { subject:"chn", title:"Levels of prevention", body:"Primary (prevent disease — e.g. immunization), Secondary (early detection — e.g. screening), Tertiary (limit disability, rehabilitation). Placeholder — add local health programme examples." },
+    { subject:"mhn", title:"Core principles of therapeutic communication", body:"Active listening, empathy without judgement, open-ended questions, silence as a tool, maintaining appropriate boundaries. Edit with examples from your clinical postings." },
+    { subject:"child", title:"Newborn APGAR scoring", body:"Appearance, Pulse, Grimace, Activity, Respiration — each scored 0–2 at 1 and 5 minutes after birth. Score 7–10 is reassuring. Replace with fuller notes from class." },
+    { subject:"obg", title:"Stages of labour — overview", body:"Stage 1: onset of true labour to full cervical dilation (10cm). Stage 2: full dilation to birth of baby. Stage 3: delivery of placenta. Stage 4: first 1–2 hours postpartum recovery. Placeholder — expand freely." },
+    { subject:"micro", title:"Gram staining — quick recall", body:"Gram-positive bacteria retain crystal violet (appear purple, thick peptidoglycan wall). Gram-negative bacteria lose it and take the counterstain (appear pink/red, thinner wall). Add your lab diagrams here." }
+  ];
+
+  /* ==========================================================
+     [EDIT: FLASHCARDS]
+     Each card: { subject: <subject id>, q, a }
+     ========================================================== */
+  const FLASHCARDS = [
+    { subject:"anatomy", q:"How many chambers does the human heart have?", a:"Four — two atria (upper) and two ventricles (lower)." },
+    { subject:"anatomy", q:"What is the normal adult resting heart rate range?", a:"60–100 beats per minute." },
+    { subject:"fon", q:"What does the 'A' in ADPIE stand for?", a:"Assessment — the first step of the nursing process." },
+    { subject:"fon", q:"What is the normal adult respiratory rate?", a:"12–20 breaths per minute." },
+    { subject:"pharma", q:"What does 'PRN' mean on a drug order?", a:"'Pro re nata' — to be given as needed." },
+    { subject:"pharma", q:"What does 'NPO' mean?", a:"'Nil per os' — nothing by mouth." },
+    { subject:"msn", q:"What position is typically used for a patient in shock?", a:"Modified Trendelenburg — legs elevated, head flat or slightly elevated (per current protocol)." },
+    { subject:"chn", q:"What is 'herd immunity'?", a:"When enough of a population is immune to a disease that its spread is contained, protecting those who aren't immune." },
+    { subject:"mhn", q:"What is the first priority in a suicidal crisis assessment?", a:"Ensuring immediate physical safety of the patient." },
+    { subject:"child", q:"What is a normal newborn heart rate range?", a:"120–160 beats per minute." },
+    { subject:"obg", q:"What is 'gravida' and 'para'?", a:"Gravida = number of pregnancies; Para = number of births after 20 weeks gestation." },
+    { subject:"micro", q:"Name one common Gram-positive bacterium.", a:"Staphylococcus aureus (or Streptococcus species)." }
+  ];
+
+  /* ==========================================================
+     [EDIT: DRUG QUESTIONS]
+     Each question: { type, q, answer (number), unit, explain }
+     "type" controls the small coloured tag shown on the card.
+     ========================================================== */
+  const DRUG_QUESTIONS = [
+    { type:"Dose Calculation", q:"A doctor orders 500mg of a drug. The stock available is 250mg per tablet. How many tablets should be given?", answer:2, unit:"tablets",
+      explain:"Formula: Required dose ÷ Stock dose = 500mg ÷ 250mg = 2 tablets." },
+    { type:"Dose Calculation", q:"Ordered dose is 750mg. Stock is 250mg per 5mL. How many mL should be given?", answer:15, unit:"mL",
+      explain:"Formula: (Required ÷ Stock) × Volume = (750 ÷ 250) × 5mL = 3 × 5mL = 15 mL." },
+    { type:"Unit Conversion", q:"Convert 0.25 grams to milligrams.", answer:250, unit:"mg",
+      explain:"1 gram = 1000 mg, so 0.25g × 1000 = 250 mg." },
+    { type:"Unit Conversion", q:"Convert 1500 micrograms to milligrams.", answer:1.5, unit:"mg",
+      explain:"1000 micrograms = 1 mg, so 1500 mcg ÷ 1000 = 1.5 mg." },
+    { type:"IV Flow Rate", q:"1000mL of IV fluid is to be given over 8 hours using a set with a drop factor of 20 gtt/mL. What is the flow rate in drops per minute?", answer:42, unit:"gtt/min (approx.)",
+      explain:"Formula: (Volume × Drop factor) ÷ (Time in minutes) = (1000 × 20) ÷ (8 × 60) = 20000 ÷ 480 ≈ 41.7, rounded to 42 gtt/min." },
+    { type:"IV Flow Rate", q:"500mL of normal saline is ordered over 4 hours via an infusion pump. What is the flow rate in mL/hour?", answer:125, unit:"mL/hr",
+      explain:"Formula: Total volume ÷ Total time (hours) = 500mL ÷ 4hr = 125 mL/hr." },
+    { type:"Dosage Formula", q:"A child weighs 20kg. The prescribed dose is 5mg/kg/day, divided into 2 doses. What is the amount per single dose?", answer:50, unit:"mg per dose",
+      explain:"Total daily dose = 5mg × 20kg = 100mg/day. Divided into 2 doses = 100 ÷ 2 = 50 mg per dose." },
+    { type:"Dosage Formula", q:"Ordered: 15 units of insulin. The syringe is a standard U-100 insulin syringe. How many mL is this equivalent to?", answer:0.15, unit:"mL",
+      explain:"U-100 means 100 units = 1mL, so 15 units ÷ 100 × 1mL = 0.15 mL." }
+  ];
+
+  /* ==========================================================================
+     STATE
+     ========================================================================== */
+  const LS_KEYS = { theme:"ripal-theme", tracker:"ripal-tracker", timerSessions:"ripal-timer-sessions-" };
+
+  let currentView = "home";
+  let quoteIndex = -1;
+  let flashOrder = FLASHCARDS.map((_,i)=>i);
+  let flashIndex = 0;
+  let flashFlipped = false;
+  let sheetSubjectId = null;
+  let activeNoteFilter = "all";
+
+  const $ = (sel, root) => (root||document).querySelector(sel);
+  const $all = (sel, root) => Array.from((root||document).querySelectorAll(sel));
+
+  /* ---------- personalization ---------- */
+  $("#heroName").textContent = SISTER_NAME;
+  $("#footerName").textContent = SISTER_NAME;
+  $("#brandName").textContent = SISTER_NAME + "'s Companion";
+  document.title = SISTER_NAME + "'s Nursing Companion 🩺";
+
+  /* ---------- date ---------- */
+  (function setDate(){
+    const d = new Date();
+    const opts = { weekday:"long", month:"long", day:"numeric" };
+    $("#dateText").textContent = d.toLocaleDateString(undefined, opts);
+  })();
+
+  /* ==========================================================================
+     THEME
+     ========================================================================== */
+  function applyTheme(theme){
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(LS_KEYS.theme, theme);
+    const sun = $("#themeIconSun");
+    if(theme === "dark"){
+      sun.innerHTML = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>';
+    } else {
+      sun.innerHTML = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>';
+    }
+  }
+  (function initTheme(){
+    let saved = localStorage.getItem(LS_KEYS.theme);
+    if(!saved){
+      saved = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    applyTheme(saved);
+  })();
+  $("#themeToggle").addEventListener("click", ()=>{
+    const cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  /* ==========================================================================
+     NAVIGATION
+     ========================================================================== */
+  function goTo(view){
+    currentView = view;
+    $all(".view").forEach(v => v.classList.toggle("active", v.dataset.view === view));
+    $all(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.goto === view));
+    window.scrollTo({top:0, behavior:"instant" in window ? "instant" : "auto"});
+    if(view === "cards") renderFlashcard();
+  }
+  $all("[data-goto]").forEach(el => el.addEventListener("click", ()=> goTo(el.dataset.goto)));
+
+  /* ==========================================================================
+     TRACKER DATA (persisted)
+     Shape: { [subjectId]: { [topicIndex]: true } }
+     ========================================================================== */
+  function loadTracker(){
+    try{
+      const raw = localStorage.getItem(LS_KEYS.tracker);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveTracker(data){
+    localStorage.setItem(LS_KEYS.tracker, JSON.stringify(data));
+  }
+  let trackerData = loadTracker();
+
+  function subjectDoneCount(subj){
+    const done = trackerData[subj.id] || {};
+    return subj.topics.filter((_,i)=> !!done[i]).length;
+  }
+  function subjectPct(subj){
+    const total = subj.topics.length;
+    return total ? Math.round((subjectDoneCount(subj)/total)*100) : 0;
+  }
+  function overallPct(){
+    let total=0, done=0;
+    SUBJECTS.forEach(s=>{ total += s.topics.length; done += subjectDoneCount(s); });
+    return total ? Math.round((done/total)*100) : 0;
+  }
+
+  function toggleTopic(subjId, topicIndex){
+    if(!trackerData[subjId]) trackerData[subjId] = {};
+    trackerData[subjId][topicIndex] = !trackerData[subjId][topicIndex];
+    if(!trackerData[subjId][topicIndex]) delete trackerData[subjId][topicIndex];
+    saveTracker(trackerData);
+    refreshAllProgressUI();
+  }
+
+  /* ==========================================================================
+     QUOTES
+     ========================================================================== */
+  function showQuote(random){
+    if(random){
+      let next;
+      do{ next = Math.floor(Math.random()*QUOTES.length); } while(next === quoteIndex && QUOTES.length>1);
+      quoteIndex = next;
+    } else {
+      quoteIndex = (new Date().getDate() + new Date().getMonth()) % QUOTES.length;
+    }
+    const q = QUOTES[quoteIndex];
+    $("#quoteText").textContent = q.text;
+    $("#quoteTag").textContent = q.tag;
+  }
+  $("#quoteCard").addEventListener("click", ()=> showQuote(true));
+
+  function rotateMiniMotivate(){
+    const el = $("#miniMotivateText");
+    const el2 = $("#progressMotivateText");
+    const pick = MINI_MOTIVATE[Math.floor(Math.random()*MINI_MOTIVATE.length)];
+    let pick2 = MINI_MOTIVATE[Math.floor(Math.random()*MINI_MOTIVATE.length)];
+    if(pick2 === pick) pick2 = MINI_MOTIVATE[(MINI_MOTIVATE.indexOf(pick2)+1) % MINI_MOTIVATE.length];
+    if(el) el.textContent = pick;
+    if(el2) el2.textContent = pick2;
+  }
+
+  /* ==========================================================================
+     HOME: today's focus + overview
+     ========================================================================== */
+  function renderHomeExtras(){
+    const dayIndex = Math.floor(Date.now() / 86400000) % SUBJECTS.length;
+    const focus = SUBJECTS[dayIndex];
+    $("#focusIcon").textContent = focus.icon;
+    $("#focusIcon").style.background = focus.color.bg;
+    $("#focusIcon").style.color = focus.color.fg;
+    $("#focusTitle").textContent = focus.name;
+    $("#focusGoBtn").onclick = ()=>{ goTo("subjects"); setTimeout(()=>openSubjectSheet(focus.id), 150); };
+
+    const pct = overallPct();
+    $("#overviewPct").textContent = pct + "%";
+    $("#overviewBar").style.width = pct + "%";
+    $("#overviewHint").textContent = pct === 0
+      ? "Check off topics in Progress as you revise them."
+      : pct < 40 ? "A steady start — keep the momentum going."
+      : pct < 80 ? "Great progress — you're well into your revision."
+      : "Incredible work — you've covered almost everything!";
+  }
+
+  /* ==========================================================================
+     SUBJECTS TAB
+     ========================================================================== */
+  function renderSubjects(){
+    const grid = $("#subjectGrid");
+    grid.innerHTML = SUBJECTS.map(s=>{
+      const pct = subjectPct(s);
+      return `
+      <div class="subject-card" data-subj="${s.id}">
+        <div class="subject-icon" style="background:${s.color.bg}; color:${s.color.fg};">${s.icon}</div>
+        <div class="subject-info">
+          <h4>${s.name}</h4>
+          <div class="subject-meta">${s.topics.length} topics · ${pct}% revised</div>
+          <div class="subject-progress">
+            <div class="subject-bar-track"><div class="subject-bar-fill" style="width:${pct}%; background:${s.color.fg};"></div></div>
+          </div>
+        </div>
+        <svg class="subject-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </div>`;
+    }).join("");
+    $all(".subject-card", grid).forEach(card=>{
+      card.addEventListener("click", ()=> openSubjectSheet(card.dataset.subj));
+    });
+  }
+
+  /* ==========================================================================
+     SUBJECT DETAIL SHEET (topics + notes for one subject)
+     ========================================================================== */
+  function openSubjectSheet(subjId){
+    const subj = SUBJECTS.find(s=>s.id===subjId);
+    if(!subj) return;
+    sheetSubjectId = subjId;
+    $("#sheetIcon").textContent = subj.icon;
+    $("#sheetIcon").style.background = subj.color.bg;
+    $("#sheetIcon").style.color = subj.color.fg;
+    $("#sheetTitle").textContent = subj.name;
+    renderSheetBody();
+
+    $("#sheetOverlay").classList.add("open");
+    $("#subjectSheet").classList.add("open");
+  }
+  function renderSheetBody(){
+    const subj = SUBJECTS.find(s=>s.id===sheetSubjectId);
+    if(!subj) return;
+    const done = trackerData[subj.id] || {};
+    const doneCount = subjectDoneCount(subj);
+    const pct = subjectPct(subj);
+    $("#sheetSub").textContent = `${doneCount} of ${subj.topics.length} topics revised`;
+    $("#sheetBar").style.width = pct + "%";
+
+    $("#sheetTopics").innerHTML = subj.topics.map((t,i)=>{
+      const isDone = !!done[i];
+      return `
+      <div class="topic-row ${isDone?"done":""}">
+        <button class="topic-check ${isDone?"done":""}" data-i="${i}" aria-label="Mark ${t} as ${isDone?"not done":"done"}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </button>
+        <label data-i="${i}">${t}</label>
+      </div>`;
+    }).join("");
+
+    $all(".topic-check", $("#sheetTopics")).forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        toggleTopic(subj.id, parseInt(btn.dataset.i,10));
+        renderSheetBody();
+      });
+    });
+    $all(".topic-row label", $("#sheetTopics")).forEach(lbl=>{
+      lbl.addEventListener("click", ()=>{
+        toggleTopic(subj.id, parseInt(lbl.dataset.i,10));
+        renderSheetBody();
+      });
+    });
+
+    const notes = NOTES_DATA.filter(n=>n.subject===subj.id);
+    $("#sheetNotes").innerHTML = notes.length ? (`<h4 style="font-size:13.5px; margin:18px 0 4px; color:var(--text-soft);">Notes for this subject</h4>` +
+      notes.map(n=>`<div class="note-mini"><h5>${n.title}</h5><p>${n.body}</p></div>`).join("")) : "";
+  }
+  function closeSheet(){
+    $("#sheetOverlay").classList.remove("open");
+    $("#subjectSheet").classList.remove("open");
+  }
+  $("#sheetClose").addEventListener("click", closeSheet);
+  $("#sheetOverlay").addEventListener("click", closeSheet);
+
+  /* ==========================================================================
+     NOTES TAB
+     ========================================================================== */
+  function renderNoteFilters(){
+    const row = $("#noteFilterRow");
+    const chips = [{id:"all", name:"All", icon:"✨"}].concat(SUBJECTS.map(s=>({id:s.id, name:s.name.split(" ")[0], icon:s.icon})));
+    row.innerHTML = chips.map(c=>`<button class="filter-chip ${activeNoteFilter===c.id?"active":""}" data-f="${c.id}">${c.icon} ${c.name}</button>`).join("");
+    $all(".filter-chip", row).forEach(chip=>{
+      chip.addEventListener("click", ()=>{
+        activeNoteFilter = chip.dataset.f;
+        renderNoteFilters();
+        renderNotes();
+      });
+    });
+  }
+  function renderNotes(){
+    const query = ($("#noteSearch").value || "").trim().toLowerCase();
+    let list = NOTES_DATA.filter(n => activeNoteFilter==="all" || n.subject===activeNoteFilter);
+    if(query){
+      list = list.filter(n => (n.title+" "+n.body).toLowerCase().includes(query));
+    }
+    const container = $("#noteList");
+    if(!list.length){
+      container.innerHTML = `<div class="empty-state"><div class="e-icon">🔎</div><p>No notes match yet — try a different search or subject.</p></div>`;
+      return;
+    }
+    container.innerHTML = list.map(n=>{
+      const subj = SUBJECTS.find(s=>s.id===n.subject);
+      return `<div class="note-card">
+        <div class="note-card-top">
+          <span class="note-subject-dot" style="background:${subj?subj.color.fg:'var(--sage)'};"></span>
+          <span>${subj?subj.name:"General"}</span>
+        </div>
+        <h5>${n.title}</h5>
+        <p>${n.body}</p>
+      </div>`;
+    }).join("");
+  }
+  $("#noteSearch").addEventListener("input", renderNotes);
+
+  /* ==========================================================================
+     FLASHCARDS
+     ========================================================================== */
+  function shuffleArray(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+  function renderFlashcard(){
+    if(!FLASHCARDS.length) return;
+    const card = FLASHCARDS[flashOrder[flashIndex]];
+    const subj = SUBJECTS.find(s=>s.id===card.subject);
+    $("#flashQ").textContent = card.q;
+    $("#flashA").textContent = card.a;
+    $("#flashSubjectTag").textContent = subj ? subj.name.split(" ")[0] : "General";
+    $("#flashCount").textContent = `Card ${flashIndex+1} of ${FLASHCARDS.length}`;
+    flashFlipped = false;
+    $("#flashCard").classList.remove("flipped");
+  }
+  $("#flashCard").addEventListener("click", ()=>{
+    flashFlipped = !flashFlipped;
+    $("#flashCard").classList.toggle("flipped", flashFlipped);
+  });
+  $("#flashNext").addEventListener("click", ()=>{
+    flashIndex = (flashIndex+1) % FLASHCARDS.length;
+    renderFlashcard();
+  });
+  $("#flashPrev").addEventListener("click", ()=>{
+    flashIndex = (flashIndex-1+FLASHCARDS.length) % FLASHCARDS.length;
+    renderFlashcard();
+  });
+  $("#flashShuffle").addEventListener("click", ()=>{
+    flashOrder = shuffleArray(flashOrder);
+    flashIndex = 0;
+    renderFlashcard();
+  });
+
+  /* ==========================================================================
+     DRUG CALCULATION
+     ========================================================================== */
+  const CALC_TAG_COLORS = {
+    "Dose Calculation": {bg:"var(--sage-tint)", fg:"var(--sage-dark)"},
+    "Unit Conversion": {bg:"var(--gold-tint)", fg:"var(--gold)"},
+    "IV Flow Rate": {bg:"var(--rose-tint)", fg:"var(--rose)"},
+    "Dosage Formula": {bg:"var(--sage-tint)", fg:"var(--sage-dark)"}
+  };
+  function renderCalc(){
+    const list = $("#calcList");
+    list.innerHTML = DRUG_QUESTIONS.map((q,i)=>{
+      const col = CALC_TAG_COLORS[q.type] || {bg:"var(--bg-sunken)", fg:"var(--text-soft)"};
+      return `
+      <div class="calc-card" data-i="${i}">
+        <div class="calc-top">
+          <span class="calc-tag" style="background:${col.bg}; color:${col.fg};">${q.type}</span>
+          <span class="calc-num">Q${i+1} of ${DRUG_QUESTIONS.length}</span>
+        </div>
+        <p class="calc-q">${q.q}</p>
+        <div class="calc-input-row">
+          <input type="number" step="any" inputmode="decimal" placeholder="Your answer (${q.unit})" data-input="${i}">
+          <button class="calc-check" data-check="${i}">Check</button>
+        </div>
+        <p class="calc-feedback" data-feedback="${i}"></p>
+        <button class="calc-explain-btn" data-explain-btn="${i}">Show explanation</button>
+        <div class="calc-explain" data-explain="${i}">${q.explain} <br><strong>Answer: ${q.answer} ${q.unit}</strong></div>
+      </div>`;
+    }).join("");
+
+    $all("[data-check]", list).forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const i = parseInt(btn.dataset.check,10);
+        const input = $(`[data-input="${i}"]`, list);
+        const fb = $(`[data-feedback="${i}"]`, list);
+        const val = parseFloat(input.value);
+        fb.classList.add("show");
+        if(isNaN(val)){
+          fb.textContent = "Enter a number first, then check.";
+          fb.className = "calc-feedback show wrong";
+          return;
+        }
+        const target = DRUG_QUESTIONS[i].answer;
+        const tolerance = Math.max(0.01, Math.abs(target)*0.02);
+        if(Math.abs(val-target) <= tolerance){
+          fb.textContent = "✔ Correct — well done!";
+          fb.className = "calc-feedback show correct";
+        } else {
+          fb.textContent = "✕ Not quite — check the explanation below.";
+          fb.className = "calc-feedback show wrong";
+        }
+      });
+    });
+    $all("[data-explain-btn]", list).forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const i = btn.dataset.explainBtn;
+        const box = $(`[data-explain="${i}"]`, list);
+        const showing = box.classList.toggle("show");
+        btn.textContent = showing ? "Hide explanation" : "Show explanation";
+      });
+    });
+  }
+
+  /* ==========================================================================
+     PROGRESS TAB (tracker list + ring)
+     ========================================================================== */
+  function renderTrackerList(){
+    const list = $("#trackerList");
+    list.innerHTML = SUBJECTS.map(s=>{
+      const pct = subjectPct(s);
+      return `<div class="tracker-row" data-subj="${s.id}">
+        <div class="tracker-row-top">
+          <h5>${s.icon} ${s.name}</h5>
+          <span class="tracker-pct">${pct}%</span>
+        </div>
+        <div class="subject-bar-track"><div class="subject-bar-fill" style="width:${pct}%; background:${s.color.fg};"></div></div>
+      </div>`;
+    }).join("");
+    $all(".tracker-row", list).forEach(row=>{
+      row.addEventListener("click", ()=> openSubjectSheet(row.dataset.subj));
+    });
+  }
+  function renderRing(){
+    const pct = overallPct();
+    const circumference = 238.76;
+    const offset = circumference - (circumference * pct/100);
+    $("#trackRingFill").style.strokeDashoffset = offset;
+    $("#trackRingPct").textContent = pct + "%";
+    $("#trackSummaryTitle").textContent = pct===0 ? "Let's begin!" : pct===100 ? "Fully revised! 🎉" : pct+"% through your revision";
+    $("#trackSummarySub").textContent = pct===0
+      ? "Open a subject below and tick off topics as you go."
+      : "Keep tapping topics in each subject as you revise them.";
+  }
+  function refreshAllProgressUI(){
+    renderSubjects();
+    renderTrackerList();
+    renderRing();
+    renderHomeExtras();
+    if(sheetSubjectId) renderSheetBody();
+  }
+
+  /* ==========================================================================
+     STUDY TIMER (Pomodoro)
+     ========================================================================== */
+  let timerMinutes = 25;
+  let timerSecondsLeft = timerMinutes*60;
+  let timerRunning = false;
+  let timerInterval = null;
+  let timerIsBreak = false;
+
+  function todaySessionsKey(){
+    const d = new Date();
+    return LS_KEYS.timerSessions + d.toISOString().slice(0,10);
+  }
+  function getSessionsToday(){
+    return parseInt(localStorage.getItem(todaySessionsKey()) || "0", 10);
+  }
+  function bumpSessionsToday(){
+    const n = getSessionsToday()+1;
+    localStorage.setItem(todaySessionsKey(), String(n));
+    renderTimerSessions();
+  }
+  function renderTimerSessions(){
+    const n = getSessionsToday();
+    $("#timerSessions").textContent = `${n} session${n===1?"":"s"} completed today`;
+  }
+  function formatTime(s){
+    const m = Math.floor(s/60);
+    const sec = s%60;
+    return String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+  }
+  function renderTimerDisplay(){
+    $("#timerDisplay").textContent = formatTime(timerSecondsLeft);
+    $("#timerMode").textContent = timerIsBreak ? "Break time" : "Focus session";
+  }
+  function setPlayIcon(playing){
+    const icon = $("#timerPlayIcon");
+    icon.innerHTML = playing
+      ? '<rect x="6" y="5" width="4.5" height="14" rx="1.2"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.2"/>'
+      : '<path d="M8 5.5v13l11-6.5z"/>';
+  }
+  function tick(){
+    if(timerSecondsLeft > 0){
+      timerSecondsLeft--;
+      renderTimerDisplay();
+    } else {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      setPlayIcon(false);
+      if(!timerIsBreak) bumpSessionsToday();
+      timerIsBreak = !timerIsBreak;
+      timerSecondsLeft = timerIsBreak ? 5*60 : timerMinutes*60;
+      renderTimerDisplay();
+    }
+  }
+  $("#timerStart").addEventListener("click", ()=>{
+    timerRunning = !timerRunning;
+    setPlayIcon(timerRunning);
+    if(timerRunning){
+      timerInterval = setInterval(tick, 1000);
+    } else {
+      clearInterval(timerInterval);
+    }
+  });
+  $("#timerReset").addEventListener("click", ()=>{
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerIsBreak = false;
+    timerSecondsLeft = timerMinutes*60;
+    setPlayIcon(false);
+    renderTimerDisplay();
+  });
+  $("#timerSkip").addEventListener("click", ()=>{
+    clearInterval(timerInterval);
+    timerRunning = false;
+    setPlayIcon(false);
+    timerIsBreak = !timerIsBreak;
+    timerSecondsLeft = timerIsBreak ? 5*60 : timerMinutes*60;
+    renderTimerDisplay();
+  });
+  $all(".t-preset").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      $all(".t-preset").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      timerMinutes = parseInt(btn.dataset.mins,10);
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerIsBreak = false;
+      timerSecondsLeft = timerMinutes*60;
+      setPlayIcon(false);
+      renderTimerDisplay();
+    });
+  });
+
+  /* ==========================================================================
+     INIT
+     ========================================================================== */
+  function init(){
+    showQuote(false);
+    rotateMiniMotivate();
+    renderHomeExtras();
+    renderSubjects();
+    renderNoteFilters();
+    renderNotes();
+    renderFlashcard();
+    renderCalc();
+    renderTrackerList();
+    renderRing();
+    renderTimerDisplay();
+    renderTimerSessions();
+    setPlayIcon(false);
+    goTo("home");
+  }
+  init();
+
+})();
+</script>
+</body>
+</html>
